@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      CATALOG_DB: /data/catalog.sqlite
+      CATALOG_ADMIN_PASSWORD: ${CATALOG_ADMIN_PASSWORD:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      MYHD_LOGIN_URL: ${MYHD_LOGIN_URL:-}
+      MYHD_SIGNUP_URL: ${MYHD_SIGNUP_URL:-}
+      MYHD_ASSISTANT_ENABLED: ${MYHD_ASSISTANT_ENABLED:-0}
+    volumes:
+      - catalog:/data
+    networks:
+      - dokploy-network
+
+volumes:
+  catalog:
+
+networks:
+  dokploy-network:
+    external: true
